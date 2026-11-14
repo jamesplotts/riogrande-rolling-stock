@@ -63,6 +63,9 @@ SILL_HALF = C["sills"] / 2
 FLOOR, EAVE, TOP, PLATE = C["floor"], C["eave"], C["top"], C["plate"]
 DOOR_HALF = 2.5 * FT  # the openings, 5'-0" wide
 O = C["out"]          # the double deck car is that much wider over its sides
+# The coupler's pulling face this far past the end sill (the game draws the coupler out from
+# there; its own boxcars sit it about as close), the pocket it rides in reaching a little beyond.
+COUPLER = HALF + 0.15
 SLAT_PLANE = (1.27 + O, 1.32 + O)   # slats, just inside the posts
 POST_PLANE = (1.30 + O, 1.40 + O)   # posts and braces, outside the slats
 BOARD_PLANE = (1.40 + O, 1.43 + O)  # lettering boards, outermost
@@ -127,6 +130,11 @@ def underframe():
         box("frame", -1.2, 1.2, s * C["trucks"] - 0.2, s * C["trucks"] + 0.2, 1.0, FLOOR - 0.05)
     box("frame", -SILL_HALF + 0.12, SILL_HALF - 0.12, -HALF + 0.08, HALF - 0.08, FLOOR - 0.07, FLOOR)
     box("frame", -0.22, 0.22, -HALF, HALF, 0.74, FLOOR - 0.07)
+    # At each end the coupler's pocket, a box on the centre sill that its shank slides into, and
+    # the striker casting on the end sill round it.
+    for s in (1, -1):
+        box("frame", -0.19, 0.19, *sorted((s * (HALF - 0.40), s * (COUPLER + 0.13))), 0.74, 1.17)
+        box("frame", -0.36, 0.36, *sorted((s * HALF, s * (HALF + 0.07))), 0.70, 1.20)
     if C["deck"]:
         # The permanent upper deck, seen through the slats.
         box("frame", -SLAT_PLANE[0], SLAT_PLANE[0], -HALF + 0.1, HALF - 0.1, C["deck"] - 0.06, C["deck"])
@@ -209,6 +217,16 @@ def end(s):
             box("paint_body", xx - 0.08, xx + 0.08, *y(HALF - 0.02, HALF + 0.06), 0.88, PLATE + 0.05)
         for sign in (1, -1):
             beam_xz("paint_body", *y(HALF - 0.02, HALF + 0.06), (sign * 1.22, PLATE - 0.05), (sign * 0.42, FLOOR - 0.05), POST_W)
+    # The gable: boarded up from the end's top to the roof's ridge, under the roof's slopes.
+    ridge = TOP - 0.07
+    for z0 in [EAVE - 0.03 + 0.12 * i for i in range(int((ridge - EAVE) / 0.12) + 1)]:
+        z1 = min(z0 + 0.12, ridge - 0.02)
+        if z1 <= z0:
+            break
+        # Each board's ends follow the slopes: narrower toward the ridge.
+        half = EAVE_HALF * (1 - (z1 - (EAVE - 0.01)) / (ridge - (EAVE - 0.01))) - 0.02
+        if half > 0.02:
+            box("paint_body", -half, half, *y(HALF - 0.06, HALF), z0, z1)
     if s > 0:
         # Hand brake: staff, wheel and step, toward the -X side of the B end.
         wheel = EAVE - 0.05 if C["steel_ends"] else PLATE + 0.10
