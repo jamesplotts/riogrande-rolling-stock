@@ -100,6 +100,7 @@ namespace RioGrandeStock
                     m.SetTexture(id, null);
                 (string styleClass, Color colour) paint = Paints.TryGetValue(mesh.Materials[i], out var p) ? p : ("body", Color.gray);
                 m.SetColor("_BaseColor", paint.colour);
+                Weather(m, paint.styleClass == "frame" ? 0.12f : 0.06f, 0f);
                 materials[i] = m;
                 classes[i] = paint.styleClass;
             }
@@ -127,11 +128,24 @@ namespace RioGrandeStock
                 if (_brakeGear.HasProperty(texture))
                     _brakeGear.SetTexture(texture, null);
             _brakeGear.SetColor("_BaseColor", new Color(0.24f, 0.22f, 0.20f));
-            if (_brakeGear.HasProperty("_Metallic"))
-                _brakeGear.SetFloat("_Metallic", 0.3f);
-            if (_brakeGear.HasProperty("_Smoothness"))
-                _brakeGear.SetFloat("_Smoothness", 0.4f);
+            Weather(_brakeGear, 0.18f, 0.2f);
             return _brakeGear;
+        }
+
+        // Weathered paint and iron, not plastic: little gloss, so a soft, broad highlight, and
+        // the sky's reflection only as faint as the gloss allows.
+        private static void Weather(Material m, float smoothness, float metallic)
+        {
+            if (m.HasProperty("_Smoothness"))
+                m.SetFloat("_Smoothness", smoothness);
+            if (m.HasProperty("_Glossiness"))
+                m.SetFloat("_Glossiness", smoothness);
+            if (m.HasProperty("_Metallic"))
+                m.SetFloat("_Metallic", metallic);
+            if (m.HasProperty("_SpecColor"))
+                m.SetColor("_SpecColor", new Color(0.04f, 0.04f, 0.04f));
+            m.DisableKeyword("_METALLICSPECGLOSSMAP");
+            m.DisableKeyword("_SPECGLOSSMAP");
         }
 
         private static bool IsBrakeGear(Transform t)
