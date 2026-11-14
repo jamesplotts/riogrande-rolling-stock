@@ -84,7 +84,7 @@ def main():
             "metadata": {"name": car["name"], "description": car["description"], "tags": [],
                          "credits": "Modelled from the D&RGW freight car folio by jamesplotts"},
             "definition": {
-                "kind": "Car", "modelIdentifier": "rr/xm-1937-aar-40ft", "carType": "XM",
+                "kind": "Car", "modelIdentifier": "rr/xm-1937-aar-40ft-boxcar", "carType": "XM",
                 "visibleInPlacer": True, "basePrice": car["price"], "baseRoadNumber": car["number"],
                 "weightEmpty": car["weight"], "truckIdentifier": car["trucks"],
                 "loadSlots": [{"maximumCapacity": float(car["capacity"]), "loadUnits": "Pounds", "requiredLoadIdentifier": ""}],
