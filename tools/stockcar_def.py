@@ -3,7 +3,7 @@
 scheme. The bodies are blender/stockcar.py's, fitted by RioGrandeStock.dll (StockCar.cs); each car
 rides on the game's 1937 AAR 40 ft boxcar for its end gear, on its diagram's trucks (Andrews;
 Bettendorf spring plank), with the diagram's truck centres, capacity and light weight. The
-length puts the coupler's pulling face 0.08 m inside each end sill (blender/stockcar.py COUPLER),
+length puts the coupler's pulling face 0.035 m past each end sill (blender/stockcar.py COUPLER),
 which is where it looked right in game: the diagram's 1'-9" (over the pulling faces, free) sets
 the game's coupler, and the brake hose's angle cock with it, too far out.
 
@@ -26,12 +26,12 @@ LEFT = [0, 0.707106769, 0, 0.707106769]    # facing -X
 CARS = {
     "jamesplotts/rgw-stock-car": dict(
         name="D&RGW 39000 Stock Car", description="D&RGW 40 ft stock car of 1937 (39000-39099), after the folio diagram F-65",
-        number="39000", trucks="rr/truck.andrews.type-a", separation=29 * FT + 4.75 * IN, length=39 * FT + 5 * IN - 0.16,
+        number="39000", trucks="rr/truck.andrews.type-a", separation=29 * FT + 4.75 * IN, length=39 * FT + 5 * IN + 0.07,
         capacity=88000, weight=39200, price=900, board_x=1.43,
         boards={"script": (2.58, 5.23, 2.68, 3.05), "mark": (-4.56, -1.38, 1.91, 2.25), "number": (-3.73, -2.25, 1.54, 1.71)}),
     "jamesplotts/rgw-stock-car-double": dict(
         name="D&RGW 36000 Double Deck Stock Car", description="D&RGW double deck stock car of 1939-40 (36000-36099), after the folio diagram F-60",
-        number="36000", trucks="rr/truck.bettendorf.conventional", separation=27 * FT + 3 * IN, length=37 * FT + 0.625 * IN - 0.16,
+        number="36000", trucks="rr/truck.bettendorf.conventional", separation=27 * FT + 3 * IN, length=37 * FT + 0.625 * IN + 0.07,
         capacity=88000, weight=41000, price=950, board_x=1.47,
         boards={"script": (2.46, 4.89, 2.69, 3.02), "mark": (-4.41, -1.30, 1.97, 2.29), "number": (-3.61, -2.10, 1.59, 1.81)}),
 }
