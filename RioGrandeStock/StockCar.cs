@@ -77,7 +77,11 @@ namespace RioGrandeStock
             int layer = boxcar.First(r => r.sharedMaterial == template).gameObject.layer;
             // forceRenderingOff survives the game turning the car's renderers on and off.
             foreach (Renderer r in boxcar)
+            {
                 r.forceRenderingOff = !IsBrakeGear(r.transform);
+                if (!r.forceRenderingOff)
+                    r.sharedMaterial = BrakeGearMaterial(r.sharedMaterial);
+            }
             FitBrakeGear(car, boxcar, Floors[name]);
 
             var go = new GameObject("RGW Stock Car");
@@ -106,6 +110,28 @@ namespace RioGrandeStock
             CarShaderHelper.ApplyCarLayer(new[] { renderer });
             BodyRenderers(car) = boxcar.Concat(new[] { renderer }).ToArray();
             go.SetActive(true);
+        }
+
+        private static Material _brakeGear;
+
+        // The boxcar's underframe texture renders the brake gear flat black, so it's given plain
+        // weathered steel instead (keeping the normal map for its detail) that catches the light.
+        private static Material BrakeGearMaterial(Material underframe)
+        {
+            if (_brakeGear != null)
+                return _brakeGear;
+            _brakeGear = new Material(underframe) { name = "RGW Stock Car brake gear" };
+            _brakeGear.DisableKeyword("_PAINTMAP_ENABLE");
+            _brakeGear.DisableKeyword("_METALLICSPECGLOSSMAP");
+            foreach (string texture in new[] { "_MainTex", "_BaseMap", "_MetallicGlossMap" })
+                if (_brakeGear.HasProperty(texture))
+                    _brakeGear.SetTexture(texture, null);
+            _brakeGear.SetColor("_BaseColor", new Color(0.24f, 0.22f, 0.20f));
+            if (_brakeGear.HasProperty("_Metallic"))
+                _brakeGear.SetFloat("_Metallic", 0.3f);
+            if (_brakeGear.HasProperty("_Smoothness"))
+                _brakeGear.SetFloat("_Smoothness", 0.4f);
+            return _brakeGear;
         }
 
         private static bool IsBrakeGear(Transform t)
