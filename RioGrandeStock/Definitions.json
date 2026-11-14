@@ -58,7 +58,7 @@
             "customize-text": "Reporting Mark"
           },
           "Decal.rgwStockScript": {
-            "image": "jamesplotts/rgw-1939-flying.png",
+            "image": "jamesplotts-stock/rgw-1939-flying.png",
             "color": "F2F2F2"
           }
         },
@@ -312,7 +312,7 @@
             "customize-text": "Reporting Mark"
           },
           "Decal.rgwStockScript": {
-            "image": "jamesplotts/rgw-1939-flying.png",
+            "image": "jamesplotts-stock/rgw-1939-flying.png",
             "color": "F2F2F2"
           }
         },
@@ -546,7 +546,7 @@
             "customize-text": "Reporting Mark"
           },
           "Decal.rgwStockScript": {
-            "image": "jamesplotts/rgw-1939-flying.png",
+            "image": "jamesplotts-stock/rgw-1939-flying.png",
             "color": "F2F2F2"
           }
         }

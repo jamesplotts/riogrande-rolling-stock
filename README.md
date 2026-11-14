@@ -9,11 +9,11 @@ Both come in the **Rio Grande** scheme: black, with the flying "Rio Grande" and 
 
 ## Install
 
-Needs **Rio Grande Liveries** (for the flying Rio Grande picture) and Preferences > Features > Experimental > *Allow Unsafe DLL Mods*. Unzip into `Documents/Railroader/Mods`, restart, enable *Rio Grande Rolling Stock* under Mods.
+Needs Preferences > Features > Experimental > *Allow Unsafe DLL Mods*. It stands alone; it doesn't need Rio Grande Liveries. Unzip into `Documents/Railroader/Mods`, restart, enable *Rio Grande Rolling Stock* under Mods.
 
 ## How it works
 
-Each car rides on the game's 1937 AAR 40 ft boxcar for its couplers, on the trucks its diagram names. `RioGrandeStock.dll` switches the boxcar's own meshes off and fits the stock car body in their place, painted from the car's scheme. `blender/stockcar.py` builds the bodies (`-- <out> single|double`); `tools/stockcar_def.py` writes `Definitions.json`.
+Each car rides on the game's 1937 AAR 40 ft boxcar for its couplers, on the trucks its diagram names. `RioGrandeStock.dll` switches the boxcar's own meshes off and fits the stock car body in their place, painted from the car's scheme, and serves the lettering's pictures from `Images/` to the game's decals. `blender/stockcar.py` builds the bodies (`-- <out> single|double`); `tools/stockcar_def.py` writes `Definitions.json`.
 
 ## Licence
 

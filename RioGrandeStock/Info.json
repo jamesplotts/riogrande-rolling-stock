@@ -3,9 +3,16 @@
   "version": "__VERSION__",
   "name": "Rio Grande Rolling Stock",
   "author": "jamesplotts",
-  "description": "Denver & Rio Grande Western cars modelled from the railroad's own diagrams: the 39000-series stock car of 1937 and the 36000-series double deck stock car of 1939-40, in Rio Grande black. Needs Rio Grande Liveries.",
-  "assemblies": ["RioGrandeStock.dll"],
+  "description": "Denver & Rio Grande Western cars modelled from the railroad's own diagrams: the 39000-series stock car of 1937 and the 36000-series double deck stock car of 1939-40, in Rio Grande black.",
+  "assemblies": [
+    "RioGrandeStock.dll"
+  ],
   "dependencies": {
-    "required": ["rr/game >=0.6.0", "jamesplotts/riogrande", "rr/xm-1937-aar-40ft", "rr/truck.andrews.type-a", "rr/truck.bettendorf.conventional"]
+    "required": [
+      "rr/game >=0.6.0",
+      "rr/xm-1937-aar-40ft",
+      "rr/truck.andrews.type-a",
+      "rr/truck.bettendorf.conventional"
+    ]
   }
 }

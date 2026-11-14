@@ -47,7 +47,7 @@ STYLES = {
     "Renderer.frame": {"color": "101010", "customize-color": "Frame"},
     "Decal.lettering": {"color": "F2F2F2", "font-family": "serif", "customize-color": "Lettering"},
     "Decal.rgwStockMark": {"text": "D & R G W", "customize-text": "Reporting Mark"},
-    "Decal.rgwStockScript": {"image": "jamesplotts/rgw-1939-flying.png", "color": "F2F2F2"},
+    "Decal.rgwStockScript": {"image": "jamesplotts-stock/rgw-1939-flying.png", "color": "F2F2F2"},
 }
 
 
