@@ -13,7 +13,7 @@ Needs Preferences > Features > Experimental > *Allow Unsafe DLL Mods*. It stands
 
 ## How it works
 
-Each car rides on the game's 1937 AAR 40 ft boxcar for its couplers, on the trucks its diagram names. `RioGrandeStock.dll` switches the boxcar's own meshes off and fits the stock car body in their place, painted from the car's scheme, and serves the lettering's pictures from `Images/` to the game's decals. `blender/stockcar.py` builds the bodies (`-- <out> single|double`); `tools/stockcar_def.py` writes `Definitions.json`.
+Each car rides on the game's 1937 AAR 40 ft boxcar for its couplers, on the trucks its diagram names. `RioGrandeStock.dll` switches the boxcar's own meshes off and fits the stock car body in their place, painted from the car's scheme. It keeps the boxcar's brake gear, which the game animates as the brakes apply and release, fitted to each car's truck centres. It also serves the lettering's pictures from `Images/` to the game's decals. `blender/stockcar.py` builds the bodies (`-- <out> single|double`); `tools/stockcar_def.py` writes `Definitions.json`.
 
 ## Licence
 
