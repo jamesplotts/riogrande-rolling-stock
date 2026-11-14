@@ -194,6 +194,33 @@ def side(s):
         box("frame", *gx, l0, l1 + 0.04, z, z + 0.03)
 
 
+def gable(s):
+    """The triangle closing an end under the roof: two triangles each side of the centreline on
+    the outside face and two on the inside, and the faces between them along the slopes and the
+    foot."""
+    ridge = TOP - 0.07
+    foot = EAVE - 0.06                      # down behind the end's top board
+    out, inn = s * HALF, s * (HALF - 0.06)
+    # The roof's slope runs from (EAVE_HALF, EAVE - 0.01) to (0, ridge); keep to that line.
+    rise = ridge - (EAVE - 0.01)
+    def slope_x(z):
+        return EAVE_HALF * (1 - (z - (EAVE - 0.01)) / rise)
+    xf = slope_x(foot) if foot > EAVE - 0.01 else EAVE_HALF
+    pts = [(-xf, foot), (0.0, foot), (xf, foot), (0.0, ridge)]  # left foot, centre foot, right foot, apex
+    vs = [(x, out, z) for x, z in pts] + [(x, inn, z) for x, z in pts]
+    fs = [(0, 1, 3), (1, 2, 3),            # outside, each side of the centreline
+          (4, 7, 5), (5, 7, 6),            # inside
+          (0, 3, 7, 4), (3, 2, 6, 7),      # along the slopes
+          (0, 4, 5, 1), (1, 5, 6, 2)]      # the foot
+    if s < 0:
+        fs = [tuple(reversed(f)) for f in fs]
+    me = bpy.data.meshes.new("gable")
+    me.from_pydata(vs, [], fs)
+    ob = bpy.data.objects.new("gable", me)
+    bpy.context.collection.objects.link(ob)
+    parts["paint_body"].append(ob)
+
+
 def end(s):
     """One end: s = +1 the B end (+Y), -1 the A end."""
     def y(a, b):
@@ -217,16 +244,9 @@ def end(s):
             box("paint_body", xx - 0.08, xx + 0.08, *y(HALF - 0.02, HALF + 0.06), 0.88, PLATE + 0.05)
         for sign in (1, -1):
             beam_xz("paint_body", *y(HALF - 0.02, HALF + 0.06), (sign * 1.22, PLATE - 0.05), (sign * 0.42, FLOOR - 0.05), POST_W)
-    # The gable: boarded up from the end's top to the roof's ridge, under the roof's slopes.
-    ridge = TOP - 0.07
-    for z0 in [EAVE - 0.03 + 0.12 * i for i in range(int((ridge - EAVE) / 0.12) + 1)]:
-        z1 = min(z0 + 0.12, ridge - 0.02)
-        if z1 <= z0:
-            break
-        # Each board's ends follow the slopes: narrower toward the ridge.
-        half = EAVE_HALF * (1 - (z1 - (EAVE - 0.01)) / (ridge - (EAVE - 0.01))) - 0.02
-        if half > 0.02:
-            box("paint_body", -half, half, *y(HALF - 0.06, HALF), z0, z1)
+    # The gable: a solid triangle from the end's top up to the roof's ridge, its top edges along
+    # the roof's slopes (set into the roof a little, so no light shows between them).
+    gable(s)
     if s > 0:
         # Hand brake: staff, wheel and step, toward the -X side of the B end.
         wheel = EAVE - 0.05 if C["steel_ends"] else PLATE + 0.10
