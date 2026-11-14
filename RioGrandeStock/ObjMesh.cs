@@ -1,0 +1,98 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace RioGrandeStock
+{
+    // A small Wavefront OBJ reader for the meshes Blender exports (triangles, normals, a
+    // material per group). Blender's axes are kept in the file (+Y forward, +Z up); the
+    // game's are +Z forward, +Y up, so Y and Z swap here, which also mirrors the mesh, so
+    // each triangle's winding is reversed to keep its outside facing out.
+    internal sealed class ObjMesh
+    {
+        public Mesh Mesh;
+        public List<string> Materials = new List<string>();
+
+        public static ObjMesh Read(string path, string name)
+        {
+            var positions = new List<Vector3>();
+            var normals = new List<Vector3>();
+            var verts = new List<Vector3>();
+            var norms = new List<Vector3>();
+            var lookup = new Dictionary<long, int>();
+            var submeshes = new List<List<int>>();
+            var result = new ObjMesh();
+            List<int> current = null;
+
+            foreach (string raw in File.ReadLines(path))
+            {
+                string line = raw.Trim();
+                if (line.Length < 2 || line[0] == '#')
+                    continue;
+                string[] p = line.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                switch (p[0])
+                {
+                    case "v":
+                        positions.Add(new Vector3(F(p[1]), F(p[3]), F(p[2])));
+                        break;
+                    case "vn":
+                        normals.Add(new Vector3(F(p[1]), F(p[3]), F(p[2])));
+                        break;
+                    case "usemtl":
+                        int index = result.Materials.IndexOf(p[1]);
+                        if (index < 0)
+                        {
+                            result.Materials.Add(p[1]);
+                            submeshes.Add(new List<int>());
+                            index = submeshes.Count - 1;
+                        }
+                        current = submeshes[index];
+                        break;
+                    case "f":
+                        if (current == null)
+                        {
+                            result.Materials.Add("default");
+                            current = new List<int>();
+                            submeshes.Add(current);
+                        }
+                        // Triangles only (exported triangulated); reversed for the axis swap.
+                        for (int i = p.Length - 1; i >= 1; i--)
+                            current.Add(Corner(p[i], positions, normals, verts, norms, lookup));
+                        break;
+                }
+            }
+
+            var mesh = new Mesh { name = name, indexFormat = IndexFormat.UInt32 };
+            mesh.SetVertices(verts);
+            mesh.SetNormals(norms);
+            mesh.subMeshCount = submeshes.Count;
+            for (int i = 0; i < submeshes.Count; i++)
+                mesh.SetTriangles(submeshes[i], i);
+            mesh.RecalculateBounds();
+            mesh.UploadMeshData(true);
+            result.Mesh = mesh;
+            return result;
+        }
+
+        private static int Corner(string token, List<Vector3> positions, List<Vector3> normals,
+            List<Vector3> verts, List<Vector3> norms, Dictionary<long, int> lookup)
+        {
+            string[] parts = token.Split('/');
+            int v = int.Parse(parts[0], CultureInfo.InvariantCulture) - 1;
+            int n = parts.Length > 2 && parts[2].Length > 0 ? int.Parse(parts[2], CultureInfo.InvariantCulture) - 1 : -1;
+            long key = ((long)v << 32) | (uint)(n + 1);
+            if (lookup.TryGetValue(key, out int index))
+                return index;
+            index = verts.Count;
+            verts.Add(positions[v]);
+            norms.Add(n >= 0 ? normals[n] : Vector3.up);
+            lookup[key] = index;
+            return index;
+        }
+
+        private static float F(string s) => float.Parse(s, CultureInfo.InvariantCulture);
+    }
+}

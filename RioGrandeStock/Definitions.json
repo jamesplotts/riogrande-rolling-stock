@@ -1,0 +1,556 @@
+{
+  "objects": [
+    {
+      "identifier": "jamesplotts/rgw-stock-car",
+      "metadata": {
+        "name": "D&RGW 39000 Stock Car",
+        "description": "D&RGW 40 ft stock car of 1937 (39000-39099), after the folio diagram F-65",
+        "tags": [],
+        "credits": "Modelled from the D&RGW freight car folio by jamesplotts"
+      },
+      "definition": {
+        "kind": "Car",
+        "modelIdentifier": "rr/xm-1937-aar-40ft",
+        "carType": "XM",
+        "visibleInPlacer": true,
+        "basePrice": 900,
+        "baseRoadNumber": "39000",
+        "weightEmpty": 39200,
+        "truckIdentifier": "rr/truck.andrews.type-a",
+        "loadSlots": [
+          {
+            "maximumCapacity": 88000.0,
+            "loadUnits": "Pounds",
+            "requiredLoadIdentifier": ""
+          }
+        ],
+        "truckSeparation": 8.96,
+        "length": 13.081,
+        "couplerHeight": 0.88,
+        "airHosePosition": [
+          -0.3465,
+          0.9282,
+          0.06
+        ],
+        "brakeAnimations": [],
+        "maximumCurveDegrees": 40.0,
+        "defaultProperties": {},
+        "styles": {
+          "Renderer.body": {
+            "color": "141414",
+            "customize-color": "Body"
+          },
+          "Renderer.roof": {
+            "color": "141414",
+            "customize-color": "Roof"
+          },
+          "Renderer.frame": {
+            "color": "101010",
+            "customize-color": "Frame"
+          },
+          "Decal.lettering": {
+            "color": "F2F2F2",
+            "font-family": "serif",
+            "customize-color": "Lettering"
+          },
+          "Decal.rgwStockMark": {
+            "text": "D & R G W",
+            "customize-text": "Reporting Mark"
+          },
+          "Decal.rgwStockScript": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "F2F2F2"
+          }
+        },
+        "components": {
+          "rgw-stock-script-1": {
+            "kind": "Decal",
+            "size": [
+              2.3,
+              0.3,
+              0.3
+            ],
+            "content": "Image",
+            "styleClass": "rgwStockScript",
+            "name": "Rio Grande Stock Car Script 1",
+            "transform": {
+              "position": [
+                1.43,
+                2.865,
+                3.905
+              ],
+              "rotation": [
+                0,
+                0.707106769,
+                0,
+                -0.707106769
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true,
+            "image": null
+          },
+          "rgw-stock-script-2": {
+            "kind": "Decal",
+            "size": [
+              2.3,
+              0.3,
+              0.3
+            ],
+            "content": "Image",
+            "styleClass": "rgwStockScript",
+            "name": "Rio Grande Stock Car Script 2",
+            "transform": {
+              "position": [
+                -1.43,
+                2.865,
+                -3.905
+              ],
+              "rotation": [
+                0,
+                0.707106769,
+                0,
+                0.707106769
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true,
+            "image": null
+          },
+          "rgw-stock-mark-1": {
+            "kind": "Decal",
+            "size": [
+              2.9,
+              0.28,
+              0.3
+            ],
+            "content": "Text",
+            "styleClass": "lettering, rgwStockMark",
+            "name": "Rio Grande Stock Car Mark 1",
+            "transform": {
+              "position": [
+                1.43,
+                2.08,
+                -2.97
+              ],
+              "rotation": [
+                0,
+                0.707106769,
+                0,
+                -0.707106769
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rgw-stock-mark-2": {
+            "kind": "Decal",
+            "size": [
+              2.9,
+              0.28,
+              0.3
+            ],
+            "content": "Text",
+            "styleClass": "lettering, rgwStockMark",
+            "name": "Rio Grande Stock Car Mark 2",
+            "transform": {
+              "position": [
+                -1.43,
+                2.08,
+                2.97
+              ],
+              "rotation": [
+                0,
+                0.707106769,
+                0,
+                0.707106769
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rgw-stock-number-1": {
+            "kind": "Decal",
+            "size": [
+              1.4,
+              0.16,
+              0.3
+            ],
+            "content": "RoadNumber",
+            "styleClass": "lettering, roadNumber",
+            "name": "Rio Grande Stock Car Number 1",
+            "transform": {
+              "position": [
+                1.43,
+                1.625,
+                -2.99
+              ],
+              "rotation": [
+                0,
+                0.707106769,
+                0,
+                -0.707106769
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rgw-stock-number-2": {
+            "kind": "Decal",
+            "size": [
+              1.4,
+              0.16,
+              0.3
+            ],
+            "content": "RoadNumber",
+            "styleClass": "lettering, roadNumber",
+            "name": "Rio Grande Stock Car Number 2",
+            "transform": {
+              "position": [
+                -1.43,
+                1.625,
+                2.99
+              ],
+              "rotation": [
+                0,
+                0.707106769,
+                0,
+                0.707106769
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        }
+      }
+    },
+    {
+      "identifier": "jamesplotts/rgw-stock-car-double",
+      "metadata": {
+        "name": "D&RGW 36000 Double Deck Stock Car",
+        "description": "D&RGW double deck stock car of 1939-40 (36000-36099), after the folio diagram F-60",
+        "tags": [],
+        "credits": "Modelled from the D&RGW freight car folio by jamesplotts"
+      },
+      "definition": {
+        "kind": "Car",
+        "modelIdentifier": "rr/xm-1937-aar-40ft",
+        "carType": "XM",
+        "visibleInPlacer": true,
+        "basePrice": 950,
+        "baseRoadNumber": "36000",
+        "weightEmpty": 41000,
+        "truckIdentifier": "rr/truck.bettendorf.conventional",
+        "loadSlots": [
+          {
+            "maximumCapacity": 88000.0,
+            "loadUnits": "Pounds",
+            "requiredLoadIdentifier": ""
+          }
+        ],
+        "truckSeparation": 8.306,
+        "length": 12.675,
+        "couplerHeight": 0.88,
+        "airHosePosition": [
+          -0.3465,
+          0.9282,
+          0.06
+        ],
+        "brakeAnimations": [],
+        "maximumCurveDegrees": 40.0,
+        "defaultProperties": {},
+        "styles": {
+          "Renderer.body": {
+            "color": "141414",
+            "customize-color": "Body"
+          },
+          "Renderer.roof": {
+            "color": "141414",
+            "customize-color": "Roof"
+          },
+          "Renderer.frame": {
+            "color": "101010",
+            "customize-color": "Frame"
+          },
+          "Decal.lettering": {
+            "color": "F2F2F2",
+            "font-family": "serif",
+            "customize-color": "Lettering"
+          },
+          "Decal.rgwStockMark": {
+            "text": "D & R G W",
+            "customize-text": "Reporting Mark"
+          },
+          "Decal.rgwStockScript": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "F2F2F2"
+          }
+        },
+        "components": {
+          "rgw-stock-script-1": {
+            "kind": "Decal",
+            "size": [
+              2.3,
+              0.3,
+              0.3
+            ],
+            "content": "Image",
+            "styleClass": "rgwStockScript",
+            "name": "Rio Grande Stock Car Script 1",
+            "transform": {
+              "position": [
+                1.47,
+                2.855,
+                3.675
+              ],
+              "rotation": [
+                0,
+                0.707106769,
+                0,
+                -0.707106769
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true,
+            "image": null
+          },
+          "rgw-stock-script-2": {
+            "kind": "Decal",
+            "size": [
+              2.3,
+              0.3,
+              0.3
+            ],
+            "content": "Image",
+            "styleClass": "rgwStockScript",
+            "name": "Rio Grande Stock Car Script 2",
+            "transform": {
+              "position": [
+                -1.47,
+                2.855,
+                -3.675
+              ],
+              "rotation": [
+                0,
+                0.707106769,
+                0,
+                0.707106769
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true,
+            "image": null
+          },
+          "rgw-stock-mark-1": {
+            "kind": "Decal",
+            "size": [
+              2.9,
+              0.28,
+              0.3
+            ],
+            "content": "Text",
+            "styleClass": "lettering, rgwStockMark",
+            "name": "Rio Grande Stock Car Mark 1",
+            "transform": {
+              "position": [
+                1.47,
+                2.13,
+                -2.855
+              ],
+              "rotation": [
+                0,
+                0.707106769,
+                0,
+                -0.707106769
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rgw-stock-mark-2": {
+            "kind": "Decal",
+            "size": [
+              2.9,
+              0.28,
+              0.3
+            ],
+            "content": "Text",
+            "styleClass": "lettering, rgwStockMark",
+            "name": "Rio Grande Stock Car Mark 2",
+            "transform": {
+              "position": [
+                -1.47,
+                2.13,
+                2.855
+              ],
+              "rotation": [
+                0,
+                0.707106769,
+                0,
+                0.707106769
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rgw-stock-number-1": {
+            "kind": "Decal",
+            "size": [
+              1.4,
+              0.16,
+              0.3
+            ],
+            "content": "RoadNumber",
+            "styleClass": "lettering, roadNumber",
+            "name": "Rio Grande Stock Car Number 1",
+            "transform": {
+              "position": [
+                1.47,
+                1.7,
+                -2.855
+              ],
+              "rotation": [
+                0,
+                0.707106769,
+                0,
+                -0.707106769
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rgw-stock-number-2": {
+            "kind": "Decal",
+            "size": [
+              1.4,
+              0.16,
+              0.3
+            ],
+            "content": "RoadNumber",
+            "styleClass": "lettering, roadNumber",
+            "name": "Rio Grande Stock Car Number 2",
+            "transform": {
+              "position": [
+                -1.47,
+                1.7,
+                2.855
+              ],
+              "rotation": [
+                0,
+                0.707106769,
+                0,
+                0.707106769
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        }
+      }
+    },
+    {
+      "identifier": "jamesplotts/rgw-stock-car-rio-grande",
+      "metadata": {
+        "name": "Rio Grande",
+        "description": "Black with the flying Rio Grande, as 5706",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Rio Grande",
+        "carIdentifiers": [
+          "jamesplotts/rgw-stock-car",
+          "jamesplotts/rgw-stock-car-double"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "141414",
+            "customize-color": "Body"
+          },
+          "Renderer.roof": {
+            "color": "141414",
+            "customize-color": "Roof"
+          },
+          "Renderer.frame": {
+            "color": "101010",
+            "customize-color": "Frame"
+          },
+          "Decal.lettering": {
+            "color": "F2F2F2",
+            "font-family": "serif",
+            "customize-color": "Lettering"
+          },
+          "Decal.rgwStockMark": {
+            "text": "D & R G W",
+            "customize-text": "Reporting Mark"
+          },
+          "Decal.rgwStockScript": {
+            "image": "jamesplotts/rgw-1939-flying.png",
+            "color": "F2F2F2"
+          }
+        }
+      }
+    }
+  ]
+}
