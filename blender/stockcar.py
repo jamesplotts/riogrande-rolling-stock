@@ -65,7 +65,7 @@ DOOR_HALF = 2.5 * FT  # the openings, 5'-0" wide
 O = C["out"]          # the double deck car is that much wider over its sides
 # The coupler's pulling face this far past the end sill (the game draws the coupler out from
 # there), as set in game. The pocket it rides in reaches a little beyond.
-COUPLER = HALF + 0.035
+COUPLER = HALF + 0.09
 SLAT_PLANE = (1.27 + O, 1.32 + O)   # slats, just inside the posts
 POST_PLANE = (1.30 + O, 1.40 + O)   # posts and braces, outside the slats
 BOARD_PLANE = (1.40 + O, 1.43 + O)  # lettering boards, outermost
