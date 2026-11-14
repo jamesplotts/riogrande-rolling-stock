@@ -63,9 +63,10 @@ SILL_HALF = C["sills"] / 2
 FLOOR, EAVE, TOP, PLATE = C["floor"], C["eave"], C["top"], C["plate"]
 DOOR_HALF = 2.5 * FT  # the openings, 5'-0" wide
 O = C["out"]          # the double deck car is that much wider over its sides
-# The coupler's pulling face this far past the end sill (the game draws the coupler out from
-# there; its own boxcars sit it about as close), the pocket it rides in reaching a little beyond.
-COUPLER = HALF + 0.15
+# The coupler's pulling face this far from the end sill (the game draws the coupler out from
+# there): set in game, 0.15 m past it looked a tie's width too far out. The pocket it rides in
+# reaches a little beyond.
+COUPLER = HALF - 0.08
 SLAT_PLANE = (1.27 + O, 1.32 + O)   # slats, just inside the posts
 POST_PLANE = (1.30 + O, 1.40 + O)   # posts and braces, outside the slats
 BOARD_PLANE = (1.40 + O, 1.43 + O)  # lettering boards, outermost
