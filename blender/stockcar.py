@@ -248,12 +248,19 @@ def end(s):
     # the roof's slopes (set into the roof a little, so no light shows between them).
     gable(s)
     if s > 0:
-        # Hand brake: staff, wheel and step, toward the -X side of the B end.
-        wheel = EAVE - 0.05 if C["steel_ends"] else PLATE + 0.10
-        box("frame", -0.66, -0.62, HALF + 0.10, HALF + 0.14, 1.0, wheel)
-        bpy.ops.mesh.primitive_torus_add(location=(-0.64, HALF + 0.16, wheel), rotation=(math.pi / 2, 0, 0),
-                                         major_radius=0.27, minor_radius=0.02, major_segments=24, minor_segments=6)
+        # Hand brake: staff, wheel and step, toward the -X side of the B end. The wheel (a rim,
+        # hub and six spokes) sits on the end below the eaves.
+        r = 0.27
+        cx, cz = -0.64, EAVE - r - 0.12
+        y0, y1 = HALF + 0.14, HALF + 0.18
+        box("frame", -0.66, -0.62, HALF + 0.10, HALF + 0.14, 1.0, cz)
+        bpy.ops.mesh.primitive_torus_add(location=(cx, (y0 + y1) / 2, cz), rotation=(math.pi / 2, 0, 0),
+                                         major_radius=r, minor_radius=0.02, major_segments=24, minor_segments=6)
         parts["frame"].append(bpy.context.active_object)
+        box("frame", cx - 0.045, cx + 0.045, y0 - 0.01, y1 + 0.01, cz - 0.045, cz + 0.045)
+        for k in range(6):
+            a = math.pi / 6 + k * math.pi / 3
+            beam_xz("frame", y0, y1, (cx, cz), (cx + r * math.cos(a), cz + r * math.sin(a)), 0.025)
         step = C["brake"][1]
         box("frame", -0.95, -0.35, HALF + 0.06, HALF + 0.30, step, step + 0.04)
 
