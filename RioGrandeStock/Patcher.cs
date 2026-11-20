@@ -16,7 +16,7 @@ namespace RioGrandeStock
             try
             {
                 _harmony.PatchAll(typeof(Patcher).Assembly);
-                ModEntry.Log?.Info("RioGrandeStock: patched Car.HandleModelsLoaded and decal pictures.");
+                ModEntry.Log?.Info("RioGrandeStock: patched Car.HandleModelsLoaded, decal pictures and the stock car type.");
             }
             catch (Exception ex)
             {

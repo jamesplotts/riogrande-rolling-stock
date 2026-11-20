@@ -16,12 +16,14 @@ namespace RioGrandeStock
             HarmonyResolver.Install(context.ModDirectory);
             DecalImages.Load(context.ModDirectory);
             StockCar.Load(context.ModDirectory);
+            CarTypes.Register();
             Patcher.Patch(context.ModIdentifier);
         }
 
         public void OnModUnload()
         {
             Patcher.Unpatch();
+            CarTypes.Unregister();
             DecalImages.Unload();
             Log = null;
         }

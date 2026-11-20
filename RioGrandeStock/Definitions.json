@@ -11,7 +11,7 @@
       "definition": {
         "kind": "Car",
         "modelIdentifier": "rr/xm-1937-aar-40ft-boxcar",
-        "carType": "XM",
+        "carType": "SM",
         "visibleInPlacer": true,
         "basePrice": 900,
         "baseRoadNumber": "39000",
@@ -265,7 +265,7 @@
       "definition": {
         "kind": "Car",
         "modelIdentifier": "rr/xm-1937-aar-40ft-boxcar",
-        "carType": "XM",
+        "carType": "SM",
         "visibleInPlacer": true,
         "basePrice": 950,
         "baseRoadNumber": "36000",
