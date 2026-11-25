@@ -25,5 +25,6 @@
     <ModContent Include="$(MSBuildProjectDirectory)/Definitions.json" Dest="" />
     <ModContent Include="$(MSBuildProjectDirectory)/Models/*.obj" Dest="Models/" />
     <ModContent Include="$(MSBuildProjectDirectory)/Images/*.png" Dest="Images/" />
+    <ModContent Include="$(MSBuildProjectDirectory)/Textures/*.png" Dest="Textures/" />
   </ItemGroup>
 </Project>

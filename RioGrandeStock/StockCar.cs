@@ -2,17 +2,21 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using HarmonyLib;
 using Model;
 using RollingStock;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace RioGrandeStock
 {
     // The D&RGW stock cars, single deck (39000 series, built 1937) and double deck (36000
     // series, 1939-40), modelled from their folio diagrams (blender/stockcar.py). Each is defined
-    // on the game's 1937 AAR 40 ft boxcar for the end gear; the boxcar's own meshes are switched off and the stock car body is hung on the car
-    // in their place, painted from the car's scheme by style class: "body", "roof", "frame".
+    // on the game's 1937 AAR 40 ft boxcar for the end gear; the boxcar's own meshes are switched off
+    // and the stock car body is hung on the car in their place, painted from the car's scheme by
+    // style class ("body", "roof", "frame", plus unpainted weathered "floor" interior timber) with
+    // seamless wood/steel/iron BaseColor and tangent-space Normal textures.
     // The lettering is the car definition's own decals, which project onto this mesh. The
     // boxcar's brake gear (its "Brakerig", which the game animates as the brakes apply and
     // release, and the fixed "Brake Rigging": cylinder, reservoir, valve and pipes) stays on,
@@ -30,32 +34,118 @@ namespace RioGrandeStock
             ["stockcar-double"] = 1.0573f,
         };
 
-        // Car identifier → its model in Models/.
+        // Car identifier -> its model in Models/.
         public static readonly Dictionary<string, string> Models = new Dictionary<string, string>
         {
             ["jamesplotts/rgw-stock-car"] = "stockcar",
             ["jamesplotts/rgw-stock-car-double"] = "stockcar-double",
         };
 
-        private static readonly Dictionary<string, (string styleClass, Color colour)> Paints =
-            new Dictionary<string, (string styleClass, Color colour)>
+        private readonly struct MaterialSpec
+        {
+            public readonly string StyleClass;
+            public readonly Color Colour;
+            public readonly string TexPrefix;
+            public readonly float Smoothness;
+            public readonly float Metallic;
+            public readonly float BumpScale;
+
+            public MaterialSpec(string styleClass, Color colour, string texPrefix, float smoothness, float metallic, float bumpScale)
             {
-                ["paint_body"] = ("body", new Color(0.05f, 0.05f, 0.05f)),
-                ["roof"] = ("roof", new Color(0.05f, 0.05f, 0.05f)),
-                ["frame"] = ("frame", new Color(0.04f, 0.04f, 0.04f)),
+                StyleClass = styleClass;
+                Colour = colour;
+                TexPrefix = texPrefix;
+                Smoothness = smoothness;
+                Metallic = metallic;
+                BumpScale = bumpScale;
+            }
+        }
+
+        private static readonly Dictionary<string, MaterialSpec> Paints =
+            new Dictionary<string, MaterialSpec>
+            {
+                ["paint_body"] = new MaterialSpec("body", new Color(0.05f, 0.05f, 0.05f), "wood_body", 0.08f, 0.00f, 0.90f),
+                ["roof"] = new MaterialSpec("roof", new Color(0.05f, 0.05f, 0.05f), "roof_steel", 0.12f, 0.08f, 0.75f),
+                ["frame"] = new MaterialSpec("frame", new Color(0.04f, 0.04f, 0.04f), "frame_iron", 0.16f, 0.22f, 0.85f),
+                ["wood_floor"] = new MaterialSpec("floor", Color.white, "wood_floor", 0.06f, 0.00f, 1.00f),
             };
 
         private static readonly AccessTools.FieldRef<Car, Renderer[]> BodyRenderers =
             AccessTools.FieldRefAccess<Car, Renderer[]>("_bodyRenderers");
-        private static readonly System.Reflection.PropertyInfo ComponentHostProperty =
+        private static readonly PropertyInfo ComponentHostProperty =
             AccessTools.Property(typeof(Car), "ComponentHost");
+        private static readonly MethodInfo LoadImage = Type.GetType("UnityEngine.ImageConversion, UnityEngine.ImageConversionModule")
+            ?.GetMethod("LoadImage", new[] { typeof(Texture2D), typeof(byte[]), typeof(bool) });
 
         private static string _directory;
+        private static string _texturesDirectory;
         private static readonly Dictionary<string, ObjMesh> Meshes = new Dictionary<string, ObjMesh>();
+        private static readonly Dictionary<string, Texture2D> Textures = new Dictionary<string, Texture2D>();
 
         public static void Load(string modDirectory)
         {
             _directory = Path.Combine(modDirectory, "Models");
+            _texturesDirectory = Path.Combine(modDirectory, "Textures");
+            if (Directory.Exists(_texturesDirectory))
+            {
+                int count = 0;
+                foreach (var spec in Paints.Values)
+                {
+                    if (GetTexture(spec.TexPrefix + "_base.png", linear: false) != null)
+                        count++;
+                    if (GetTexture(spec.TexPrefix + "_normal.png", linear: true) != null)
+                        count++;
+                }
+                ModEntry.Log?.Info($"RioGrandeStock: loaded {count} surface textures.");
+            }
+        }
+
+        public static void Unload()
+        {
+            foreach (Texture2D tex in Textures.Values)
+                if (tex != null)
+                    Object.Destroy(tex);
+            Textures.Clear();
+            foreach (ObjMesh mesh in Meshes.Values)
+                if (mesh?.Mesh != null)
+                    Object.Destroy(mesh.Mesh);
+            Meshes.Clear();
+            if (_brakeGear != null)
+            {
+                Object.Destroy(_brakeGear);
+                _brakeGear = null;
+            }
+        }
+
+        private static Texture2D GetTexture(string file, bool linear)
+        {
+            if (string.IsNullOrEmpty(_texturesDirectory))
+                return null;
+            if (Textures.TryGetValue(file, out Texture2D cached))
+                return cached;
+            string path = Path.Combine(_texturesDirectory, file);
+            if (!File.Exists(path) || LoadImage == null)
+            {
+                Textures[file] = null;
+                return null;
+            }
+            var tex = new Texture2D(2, 2, TextureFormat.RGBA32, true, linear)
+            {
+                name = "RioGrandeStock " + file,
+                wrapMode = TextureWrapMode.Repeat,
+                filterMode = FilterMode.Trilinear,
+                anisoLevel = 8,
+            };
+            if (!(bool)LoadImage.Invoke(null, new object[] { tex, File.ReadAllBytes(path), false }))
+            {
+                Object.Destroy(tex);
+                ModEntry.Log?.Error("RioGrandeStock: couldn't read texture " + path);
+                Textures[file] = null;
+                return null;
+            }
+            tex.Apply(true, true);
+            Textures[file] = tex;
+            return tex;
         }
 
         public static void Fit(Car car)
@@ -93,16 +183,38 @@ namespace RioGrandeStock
             var classes = new string[materials.Length];
             for (int i = 0; i < materials.Length; i++)
             {
-                var m = new Material(template) { name = "RGW Stock Car " + mesh.Materials[i] };
-                // The mesh carries no texture coordinates: plain paint, no paint map or textures.
+                string matName = mesh.Materials[i];
+                var m = new Material(template) { name = "RGW Stock Car " + matName };
                 m.DisableKeyword("_PAINTMAP_ENABLE");
                 foreach (int id in m.GetTexturePropertyNameIDs())
                     m.SetTexture(id, null);
-                (string styleClass, Color colour) paint = Paints.TryGetValue(mesh.Materials[i], out var p) ? p : ("body", Color.gray);
-                m.SetColor("_BaseColor", paint.colour);
-                Weather(m, paint.styleClass == "frame" ? 0.12f : 0.06f, 0f);
+
+                MaterialSpec spec = Paints.TryGetValue(matName, out var p)
+                    ? p
+                    : new MaterialSpec("body", Color.gray, "wood_body", 0.08f, 0f, 0.85f);
+
+                m.SetColor("_BaseColor", spec.Colour);
+                Weather(m, spec.Smoothness, spec.Metallic);
+
+                Texture2D baseTex = GetTexture(spec.TexPrefix + "_base.png", linear: false);
+                if (baseTex != null)
+                {
+                    if (m.HasProperty("_MainTex"))
+                        m.SetTexture("_MainTex", baseTex);
+                    if (m.HasProperty("_BaseMap"))
+                        m.SetTexture("_BaseMap", baseTex);
+                }
+
+                Texture2D normalTex = GetTexture(spec.TexPrefix + "_normal.png", linear: true);
+                if (normalTex != null && m.HasProperty("_BumpMap"))
+                {
+                    m.SetTexture("_BumpMap", normalTex);
+                    if (m.HasProperty("_BumpScale"))
+                        m.SetFloat("_BumpScale", spec.BumpScale);
+                }
+
                 materials[i] = m;
-                classes[i] = paint.styleClass;
+                classes[i] = spec.StyleClass;
             }
             var renderer = go.AddComponent<MeshRenderer>();
             renderer.sharedMaterials = materials;

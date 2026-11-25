@@ -24,6 +24,7 @@ namespace RioGrandeStock
         {
             Patcher.Unpatch();
             CarTypes.Unregister();
+            StockCar.Unload();
             DecalImages.Unload();
             Log = null;
         }
