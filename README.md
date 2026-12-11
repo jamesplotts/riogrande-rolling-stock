@@ -1,5 +1,7 @@
 # Rio Grande Rolling Stock
 
+**Download:** [railroadermods.com/mod/riogrande-rolling-stock](https://railroadermods.com/mod/riogrande-rolling-stock) (virus-scanned releases), or install and keep it updated with the [Switchyard mod manager](https://github.com/jamesplotts/switchyard).
+
 Mod Catalog: https://jamesplotts.github.io/railroader-mods/#mod=riogrande-rolling-stock
 
 Denver & Rio Grande Western cars for Railroader 0.6, modelled from the railroad's own diagrams in the D&RGW Freight Car and Caboose Folio:
