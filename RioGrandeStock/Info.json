@@ -3,6 +3,7 @@
   "version": "__VERSION__",
   "name": "Rio Grande Rolling Stock",
   "author": "jamesplotts",
+  "url": "https://github.com/jamesplotts/riogrande-rolling-stock",
   "description": "Denver & Rio Grande Western cars modelled from the railroad's own diagrams: the 39000-series stock car of 1937 and the 36000-series double deck stock car of 1939-40, in Rio Grande black.",
   "assemblies": [
     "RioGrandeStock.dll"
